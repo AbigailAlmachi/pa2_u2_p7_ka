@@ -38,11 +38,11 @@ public class PedidoService {
     }
 
     public Optional<Pedido> buscarPorNumeroNamed(String numero) {
-        return this.pedidoRepoitory.readByNumberNative(numero);
+        return this.pedidoRepoitory.readByNumberNamed(numero);
     }
 
     public Optional<Pedido> buscarPorProductorNamed(String producto) {
-        return this.pedidoRepoitory.readByNumberNative(producto);
+        return this.pedidoRepoitory.readByProdutNamed(producto);
     }
 
     public List<Pedido> buscarTodosNativo() {

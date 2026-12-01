@@ -81,7 +81,7 @@ public class Main implements QuarkusApplication {
         }
 
         Optional<Pedido> pedidoByProductNamed =
-        this.pedidoService.buscarPorProductorNamed("PRO-002");
+        this.pedidoService.buscarPorProductorNamed("Laptop HP");
         if (pedidoByProductNamed.isPresent()) {
             System.out.println("Pedido encontrado por producto Named: " + pedidoByProductNamed.get());
         } else {
