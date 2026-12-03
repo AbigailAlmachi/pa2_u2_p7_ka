@@ -1,0 +1,56 @@
+
+package ec.edu.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
+
+import java.util.List;
+import java.util.Optional;
+
+import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Autor;
+import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.AutorRepository;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
+
+@ApplicationScoped
+public class AutorRepositoryImpl implements AutorRepository {
+
+    @Inject
+    private EntityManager entityManager;
+
+    @Override
+    public void create(Autor autor) {
+        this.entityManager.persist(autor);
+    }
+
+    @Override
+    public Optional<Autor> read(String id) {
+        Autor autor = this.entityManager.find(Autor.class, id);
+        return Optional.ofNullable(autor);
+    }
+
+    @Override
+    public Optional<Autor> readyByNumber(String id) {
+        Autor autor = this.entityManager.find(Autor.class, id);
+        return Optional.ofNullable(autor);
+    }
+
+    @Override
+    public List<Autor> readAll() {
+        TypedQuery<Autor> query = this.entityManager.createQuery(
+            "SELECT p FROM Autor p",
+            Autor.class
+        );
+        return query.getResultList();
+    }
+
+    @Override
+    public void update(Autor autor) {
+        this.entityManager.merge(autor);
+    }
+
+    @Override
+    public void delete(String id) {
+        Optional<Autor> autor = this.read(id);
+        autor.ifPresent(this.entityManager::remove);
+    }
+}

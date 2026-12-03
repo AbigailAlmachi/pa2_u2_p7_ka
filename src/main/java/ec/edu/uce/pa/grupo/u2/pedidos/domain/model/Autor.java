@@ -61,6 +61,15 @@ public class Autor {
     public void setFechaFallecimiento(String fechaFallecimiento) {
         this.fechaFallecimiento = fechaFallecimiento;
     }
+    @Override
+    public String toString() {
+        return "Autor [id=" + id + ", nombre=" + nombre + ", nacionalidad=" + nacionalidad + ", fechaNacimiento="
+                + fechaNacimiento + ", fechaFallecimiento=" + fechaFallecimiento + ", getId()=" + getId()
+                + ", getNombre()=" + getNombre() + ", getNacionalidad()=" + getNacionalidad()
+                + ", getFechaNacimiento()=" + getFechaNacimiento() + ", getFechaFallecimiento()="
+                + getFechaFallecimiento() + ", getClass()=" + getClass() + ", hashCode()=" + hashCode()
+                + ", toString()=" + super.toString() + "]";
+    }
 
 
     

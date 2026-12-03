@@ -70,4 +70,13 @@ public class Materia {
         this.carrera = carrera;
     }
 
+    @Override
+    public String toString() {
+        return "Materia [id=" + id + ", nombre=" + nombre + ", codigo=" + codigo + ", credito=" + credito + ", carrera="
+                + carrera + ", getId()=" + getId() + ", getNombre()=" + getNombre() + ", getCodigo()=" + getCodigo()
+                + ", getCredito()=" + getCredito() + ", getCarrera()=" + getCarrera() + ", getClass()=" + getClass()
+                + ", hashCode()=" + hashCode() + ", toString()=" + super.toString() + "]";
+    }
+
+    
 }

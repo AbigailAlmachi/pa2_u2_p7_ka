@@ -60,6 +60,14 @@ public class Tratamiento {
     public void setDuracion(String duracion) {
         this.duracion = duracion;
     }
+    @Override
+    public String toString() {
+        return "Tratamiento [id=" + id + ", nombre=" + nombre + ", descripcion=" + descripcion + ", valor=" + valor
+                + ", duracion=" + duracion + ", getId()=" + getId() + ", getNombre()=" + getNombre()
+                + ", getDescripcion()=" + getDescripcion() + ", getValor()=" + getValor() + ", getDuracion()="
+                + getDuracion() + ", getClass()=" + getClass() + ", hashCode()=" + hashCode() + ", toString()="
+                + super.toString() + "]";
+    }
 
     
 }

@@ -61,6 +61,13 @@ public class Mascota {
     public void setColor(String color) {
         this.color = color;
     }
+    @Override
+    public String toString() {
+        return "Mascota [id=" + id + ", nombre=" + nombre + ", raza=" + raza + ", edad=" + edad + ", color=" + color
+                + ", getId()=" + getId() + ", getNombre()=" + getNombre() + ", getRaza()=" + getRaza() + ", getEdad()="
+                + getEdad() + ", getColor()=" + getColor() + ", getClass()=" + getClass() + ", hashCode()=" + hashCode()
+                + ", toString()=" + super.toString() + "]";
+    }
 
     
 }

@@ -60,6 +60,13 @@ public class Libro {
     public void setPrecio(double precio) {
         this.precio = precio;
     }
+    @Override
+    public String toString() {
+        return "Libro [id=" + id + ", titulo=" + titulo + ", autor=" + autor + ", editorial=" + editorial + ", precio="
+                + precio + ", getId()=" + getId() + ", getTitulo()=" + getTitulo() + ", getAutor()=" + getAutor()
+                + ", getEditorial()=" + getEditorial() + ", getPrecio()=" + getPrecio() + ", getClass()=" + getClass()
+                + ", hashCode()=" + hashCode() + ", toString()=" + super.toString() + "]";
+    }
 
 
     
