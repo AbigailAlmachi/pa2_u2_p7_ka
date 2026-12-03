@@ -15,6 +15,10 @@ public interface LibroRepository {
 
     public List<Libro> readAll();
 
+    public Optional<Libro> readByNumberNative(String numero);
+
+    public List<Libro> readAllNative();
+
     public void update(Libro libro);
 
     public void delete(String id);

@@ -15,6 +15,10 @@ public interface MascotaRepository {
 
     public List<Mascota> readAll();
 
+    public Optional<Mascota> readByNumberNative(String numero);
+
+    public List<Mascota> readAllNative();
+
     public void update(Mascota mascota);
 
     public void delete(String id);

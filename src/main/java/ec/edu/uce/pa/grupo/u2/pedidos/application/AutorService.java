@@ -32,6 +32,14 @@ public class AutorService {
         return this.autorRepository.readAll();
     }
 
+    public Optional<Autor> buscarPorNumeroNativo(String numero) {
+        return this.autorRepository.readByNumberNative(numero);
+    }
+
+    public List<Autor> buscarTodosNativo() {
+        return this.autorRepository.readAllNative();
+    }
+
     public void actualizar(Autor autor) {
         this.autorRepository.update(autor);
     }
@@ -39,6 +47,4 @@ public class AutorService {
     public void eliminar(String id) {
         this.autorRepository.delete(id);
     }
-
-
 }

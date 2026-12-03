@@ -32,6 +32,14 @@ public class MateriaService {
         return this.materiaRepository.readAll();
     }
 
+    public Optional<Materia> buscarPorNumeroNativo(String numero) {
+        return this.materiaRepository.readByNumberNative(numero);
+    }
+
+    public List<Materia> buscarTodosNativo() {
+        return this.materiaRepository.readAllNative();
+    }
+
     public void actualizar(Materia materia) {
         this.materiaRepository.update(materia);
     }

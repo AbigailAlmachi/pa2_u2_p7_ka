@@ -21,8 +21,8 @@ public class LibroService {
     }
 
     public Optional<Libro> buscarPorId(String id) {
-    return this.libroRepository.read(id);
-}
+        return this.libroRepository.read(id);
+    }
 
     public Optional<Libro> buscarPorNumero(String numero) {
         return this.libroRepository.readByNumber(numero);
@@ -30,6 +30,14 @@ public class LibroService {
 
     public List<Libro> buscarTodos() {
         return this.libroRepository.readAll();
+    }
+
+    public Optional<Libro> buscarPorNumeroNativo(String numero) {
+        return this.libroRepository.readByNumberNative(numero);
+    }
+
+    public List<Libro> buscarTodosNativo() {
+        return this.libroRepository.readAllNative();
     }
 
     public void actualizar(Libro libro) {

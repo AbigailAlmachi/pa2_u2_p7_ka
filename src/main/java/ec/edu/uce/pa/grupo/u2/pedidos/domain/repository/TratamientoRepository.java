@@ -15,6 +15,10 @@ public interface TratamientoRepository {
 
     public List<Tratamiento> readAll();
 
+    public Optional<Tratamiento> readByNumberNative(String numero);
+
+    public List<Tratamiento> readAllNative();
+
     public void update(Tratamiento tratamiento);
 
     public void delete(String id);

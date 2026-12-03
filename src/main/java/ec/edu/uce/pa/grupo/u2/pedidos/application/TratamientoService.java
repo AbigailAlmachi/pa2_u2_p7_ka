@@ -3,7 +3,6 @@ package ec.edu.uce.pa.grupo.u2.pedidos.application;
 import java.util.List;
 import java.util.Optional;
 
-import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Materia;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Tratamiento;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.TratamientoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -31,6 +30,14 @@ public class TratamientoService {
 
     public List<Tratamiento> buscarTodos() {
         return this.tratamientoRepository.readAll();
+    }
+
+    public Optional<Tratamiento> buscarPorNumeroNativo(String numero) {
+        return this.tratamientoRepository.readByNumberNative(numero);
+    }
+
+    public List<Tratamiento> buscarTodosNativo() {
+        return this.tratamientoRepository.readAllNative();
     }
 
     public void actualizar(Tratamiento tratamiento) {

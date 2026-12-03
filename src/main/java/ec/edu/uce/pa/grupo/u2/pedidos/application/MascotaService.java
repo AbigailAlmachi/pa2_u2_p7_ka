@@ -9,11 +9,11 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 
-@ApplicationScoped 
-@Transactional 
+@ApplicationScoped
+@Transactional
 public class MascotaService {
 
-    @Inject 
+    @Inject
     private MascotaRepository mascotaRepository;
 
     public void guardar(Mascota mascota) {
@@ -21,8 +21,8 @@ public class MascotaService {
     }
 
     public Optional<Mascota> buscarPorId(String id) {
-    return this.mascotaRepository.read(id);
-}
+        return this.mascotaRepository.read(id);
+    }
 
     public Optional<Mascota> buscarPorNumero(String numero) {
         return this.mascotaRepository.readByNumber(numero);
@@ -30,6 +30,14 @@ public class MascotaService {
 
     public List<Mascota> buscarTodos() {
         return this.mascotaRepository.readAll();
+    }
+
+    public Optional<Mascota> buscarPorNumeroNativo(String numero) {
+        return this.mascotaRepository.readByNumberNative(numero);
+    }
+
+    public List<Mascota> buscarTodosNativo() {
+        return this.mascotaRepository.readAllNative();
     }
 
     public void actualizar(Mascota mascota) {

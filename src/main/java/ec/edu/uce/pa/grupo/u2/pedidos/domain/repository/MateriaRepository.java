@@ -15,6 +15,10 @@ public interface MateriaRepository {
 
     public List<Materia> readAll();
 
+    public Optional<Materia> readByNumberNative(String numero);
+
+    public List<Materia> readAllNative();
+
     public void update(Materia materia);
 
     public void delete(String id);

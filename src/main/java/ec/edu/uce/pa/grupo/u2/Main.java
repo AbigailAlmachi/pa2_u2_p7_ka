@@ -1,5 +1,6 @@
 package ec.edu.uce.pa.grupo.u2;
 
+import java.util.List;
 import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedidos.application.AutorService;
@@ -67,6 +68,18 @@ public class Main implements QuarkusApplication {
             System.out.println("Pedido no encontrado por numero");
         }
 
+        Optional<Pedido> pedidoByNumberNativo =
+                this.pedidoService.buscarPorNumeroNativo("PED-001");
+
+        if (pedidoByNumberNativo.isPresent()) {
+            System.out.println("Pedido encontrado por numero nativo: " + pedidoByNumberNativo.get());
+        } else {
+            System.out.println("Pedido no encontrado por numero nativo");
+        }
+
+        List<Pedido> pedidosNativos = this.pedidoService.buscarTodosNativo();
+        pedidosNativos.forEach(System.out::println);
+
         System.out.println("-------------------------Autor------------------------------");
 
         Optional<Autor> autor = this.autorService.buscarPorId("2");
@@ -77,13 +90,25 @@ public class Main implements QuarkusApplication {
             System.out.println("Autor no encontrado");
         }
 
-        Optional<Autor> pedidoByNumber1 = this.autorService.buscarPorNumero("PED-002");
+        Optional<Autor> autorByNumber1 = this.autorService.buscarPorNumero("2");
 
-        if (pedidoByNumber1.isPresent()) {
-            System.out.println("Autor encontrado pos numero: " + pedidoByNumber1.get());
+        if (autorByNumber1.isPresent()) {
+            System.out.println("Autor encontrado por id: " + autorByNumber1.get());
         } else {
-            System.out.println("Autor no encontrado por numero");
+            System.out.println("Autor no encontrado por id");
         }
+
+        Optional<Autor> autorNativo =
+                this.autorService.buscarPorNumeroNativo("2");
+
+        if (autorNativo.isPresent()) {
+            System.out.println("Autor encontrado por id nativo: " + autorNativo.get());
+        } else {
+            System.out.println("Autor no encontrado por id nativo");
+        }
+
+        List<Autor> autoresNativos = this.autorService.buscarTodosNativo();
+        autoresNativos.forEach(System.out::println);
 
         System.out.println("-------------------------Libro------------------------------");
 
@@ -95,13 +120,25 @@ public class Main implements QuarkusApplication {
             System.out.println("Libro no encontrado");
         }
 
-        Optional<Libro> libroByNumber = this.libroService.buscarPorId("2");
+        Optional<Libro> libroByNumber = this.libroService.buscarPorNumero("2");
 
         if (libroByNumber.isPresent()) {
             System.out.println("Libro encontrado por id: " + libroByNumber.get());
         } else {
-            System.out.println("Libro no encontrado por numero");
+            System.out.println("Libro no encontrado por id");
         }
+
+        Optional<Libro> libroNativo =
+                this.libroService.buscarPorNumeroNativo("2");
+
+        if (libroNativo.isPresent()) {
+            System.out.println("Libro encontrado por id nativo: " + libroNativo.get());
+        } else {
+            System.out.println("Libro no encontrado por id nativo");
+        }
+
+        List<Libro> librosNativos = this.libroService.buscarTodosNativo();
+        librosNativos.forEach(System.out::println);
 
         System.out.println("-------------------------Mascota------------------------------");
 
@@ -113,7 +150,7 @@ public class Main implements QuarkusApplication {
             System.out.println("Mascota no encontrada");
         }
 
-        Optional<Mascota> mascotaById = this.mascotaService.buscarPorId("2");
+        Optional<Mascota> mascotaById = this.mascotaService.buscarPorNumero("2");
 
         if (mascotaById.isPresent()) {
             System.out.println("Mascota encontrada por id: " + mascotaById.get());
@@ -121,8 +158,20 @@ public class Main implements QuarkusApplication {
             System.out.println("Mascota no encontrada por id");
         }
 
+        Optional<Mascota> mascotaNativa =
+                this.mascotaService.buscarPorNumeroNativo("2");
+
+        if (mascotaNativa.isPresent()) {
+            System.out.println("Mascota encontrada por id nativo: " + mascotaNativa.get());
+        } else {
+            System.out.println("Mascota no encontrada por id nativo");
+        }
+
+        List<Mascota> mascotasNativas = this.mascotaService.buscarTodosNativo();
+        mascotasNativas.forEach(System.out::println);
+
         System.out.println("-------------------------Materia------------------------------");
-        
+
         Optional<Materia> materia = this.materiaService.buscarPorId("2");
 
         if (materia.isPresent()) {
@@ -131,13 +180,25 @@ public class Main implements QuarkusApplication {
             System.out.println("Materia no encontrada");
         }
 
-        Optional<Materia> materiaById = this.materiaService.buscarPorId("2");
+        Optional<Materia> materiaById = this.materiaService.buscarPorNumero("2");
 
         if (materiaById.isPresent()) {
             System.out.println("Materia encontrada por id: " + materiaById.get());
         } else {
             System.out.println("Materia no encontrada por id");
         }
+
+        Optional<Materia> materiaNativa =
+                this.materiaService.buscarPorNumeroNativo("2");
+
+        if (materiaNativa.isPresent()) {
+            System.out.println("Materia encontrada por id nativo: " + materiaNativa.get());
+        } else {
+            System.out.println("Materia no encontrada por id nativo");
+        }
+
+        List<Materia> materiasNativas = this.materiaService.buscarTodosNativo();
+        materiasNativas.forEach(System.out::println);
 
         System.out.println("-------------------------Tratamiento------------------------------");
 
@@ -149,7 +210,8 @@ public class Main implements QuarkusApplication {
             System.out.println("Tratamiento no encontrado");
         }
 
-        Optional<Tratamiento> tratamientoById = this.tratamientoService.buscarPorId("2");
+        Optional<Tratamiento> tratamientoById =
+                this.tratamientoService.buscarPorNumero("2");
 
         if (tratamientoById.isPresent()) {
             System.out.println("Tratamiento encontrado por id: " + tratamientoById.get());
@@ -157,6 +219,19 @@ public class Main implements QuarkusApplication {
             System.out.println("Tratamiento no encontrado por id");
         }
 
+        Optional<Tratamiento> tratamientoNativo =
+                this.tratamientoService.buscarPorNumeroNativo("2");
+
+        if (tratamientoNativo.isPresent()) {
+            System.out.println("Tratamiento encontrado por id nativo: " + tratamientoNativo.get());
+        } else {
+            System.out.println("Tratamiento no encontrado por id nativo");
+        }
+
+        List<Tratamiento> tratamientosNativos =
+                this.tratamientoService.buscarTodosNativo();
+
+        tratamientosNativos.forEach(System.out::println);
 
         return 0;
     }

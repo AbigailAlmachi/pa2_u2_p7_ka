@@ -8,6 +8,7 @@ import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.MascotaRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -36,8 +37,38 @@ public class MascotaRepositoryImpl implements MascotaRepository {
     @Override
     public List<Mascota> readAll() {
         TypedQuery<Mascota> query = this.entityManager.createQuery(
-                "SELECT P FROM Mascota p",
-                Mascota.class);
+            "SELECT p FROM Mascota p",
+            Mascota.class
+        );
+
+        return query.getResultList();
+    }
+
+    @Override
+    public Optional<Mascota> readByNumberNative(String numero) {
+
+        Query query = this.entityManager.createNativeQuery(
+            "SELECT * FROM mascotas m WHERE m.mass_id = :numero",
+            Mascota.class
+        );
+
+        query.setParameter("numero", numero);
+
+        List<Mascota> resultados = query.getResultList();
+
+        if (resultados.isEmpty()) {
+            return Optional.empty();
+        }
+
+        return Optional.of(resultados.get(0));
+    }
+
+    @Override
+    public List<Mascota> readAllNative() {
+        Query query = this.entityManager.createNativeQuery(
+            "SELECT * FROM mascotas m",
+            Mascota.class
+        );
 
         return query.getResultList();
     }

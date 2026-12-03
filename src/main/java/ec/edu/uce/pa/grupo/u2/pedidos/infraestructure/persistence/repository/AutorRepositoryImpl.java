@@ -1,4 +1,3 @@
-
 package ec.edu.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
 import java.util.List;
@@ -9,6 +8,7 @@ import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.AutorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -40,6 +40,35 @@ public class AutorRepositoryImpl implements AutorRepository {
             "SELECT p FROM Autor p",
             Autor.class
         );
+        return query.getResultList();
+    }
+
+    @Override
+    public Optional<Autor> readByNumberNative(String numero) {
+
+        Query query = this.entityManager.createNativeQuery(
+            "SELECT * FROM autores a WHERE a.autt_id = :numero",
+            Autor.class
+        );
+
+        query.setParameter("numero", numero);
+
+        List<Autor> resultados = query.getResultList();
+
+        if (resultados.isEmpty()) {
+            return Optional.empty();
+        }
+
+        return Optional.of(resultados.get(0));
+    }
+
+    @Override
+    public List<Autor> readAllNative() {
+        Query query = this.entityManager.createNativeQuery(
+            "SELECT * FROM autores a",
+            Autor.class
+        );
+
         return query.getResultList();
     }
 

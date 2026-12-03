@@ -8,6 +8,7 @@ import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.TratamientoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -37,6 +38,32 @@ public class TratamientoRepositoryImpl implements TratamientoRepository {
     public List<Tratamiento> readAll() {
         TypedQuery<Tratamiento> query = this.entityManager.createQuery(
                 "SELECT p FROM Tratamiento p",
+                Tratamiento.class);
+
+        return query.getResultList();
+    }
+
+    @Override
+    public Optional<Tratamiento> readByNumberNative(String id) {
+        Query query = this.entityManager.createNativeQuery(
+                "SELECT * FROM tratamientos WHERE trat_id = :id",
+                Tratamiento.class);
+
+        query.setParameter("id", id);
+
+        List<Tratamiento> resultados = query.getResultList();
+
+        if (resultados.isEmpty()) {
+            return Optional.empty();
+        }
+
+        return Optional.of(resultados.get(0));
+    }
+
+    @Override
+    public List<Tratamiento> readAllNative() {
+        Query query = this.entityManager.createNativeQuery(
+                "SELECT * FROM tratamientos",
                 Tratamiento.class);
 
         return query.getResultList();

@@ -8,6 +8,7 @@ import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.MateriaRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -43,13 +44,39 @@ public class MateriaRepositoryImpl implements MateriaRepository {
     }
 
     @Override
+    public Optional<Materia> readByNumberNative(String id) {
+        Query query = this.entityManager.createNativeQuery(
+                "SELECT * FROM materias WHERE matt_id = :id",
+                Materia.class);
+
+        query.setParameter("id", id);
+
+        List<Materia> resultados = query.getResultList();
+
+        if (resultados.isEmpty()) {
+            return Optional.empty();
+        }
+
+        return Optional.of(resultados.get(0));
+    }
+
+    @Override
+    public List<Materia> readAllNative() {
+        Query query = this.entityManager.createNativeQuery(
+                "SELECT * FROM materias",
+                Materia.class);
+
+        return query.getResultList();
+    }
+
+    @Override
     public void update(Materia materia) {
         this.entityManager.merge(materia);
     }
 
     @Override
     public void delete(String id) {
-        Optional<Materia> pedido = this.read(id);
-        pedido.ifPresent(this.entityManager::remove);
+        Optional<Materia> materia = this.read(id);
+        materia.ifPresent(this.entityManager::remove);
     }
 }
