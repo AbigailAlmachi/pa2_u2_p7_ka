@@ -101,6 +101,33 @@ public class Main implements QuarkusApplication {
             System.out.println("Pedido no encontrado por producto");
         }
 
+        Optional<Pedido> pedidoByNumberCriteria = this.pedidoService.buscarPorNumeroCriteria("PED-001");
+        if (pedidoByNumberCriteria.isPresent()) {
+            System.out.println("Pedido encontrado por número Criteria: " + pedidoByNumberCriteria.get());
+        } else {
+            System.out.println("Pedido no encontrado por número Criteria");
+        }
+
+        Optional<Pedido> pedidoByProductCriteria = this.pedidoService.buscarPorProductorNamedNative("Laptop HP");
+        if (pedidoByProductCriteria.isPresent()) {
+            System.out.println("Pedido encontrado por producto Criteria: " + pedidoByProductCriteria.get());
+        } else {
+            System.out.println("Pedido no encontrado por producto Criteria");
+        }
+
+         List<Pedido> lista1 = this.pedidoService.buscarTodosFiltros("PED-001", null, null);
+        lista1.forEach(System.out::println);
+
+        List<Pedido> lista2 = this.pedidoService.buscarTodosFiltros(null, "laptop", null);
+        lista2.forEach(System.out::println);
+
+        List<Pedido> lista3 = this.pedidoService.buscarTodosFiltros(null, null, 100.0);
+        lista3.forEach(System.out::println);
+
+        List<Pedido> lista4 = this.pedidoService.buscarTodosFiltros("PED-001", "laptop", 100.0);
+        lista4.forEach(System.out::println);
+
+
         return 0;
     }
 }
