@@ -6,29 +6,27 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 
-@ApplicationScoped
+@ApplicationScoped 
+@Transactional 
 public class LibroService {
 
-    @Inject
+    @Inject 
     private LibroRepository libroRepository;
 
-    @Transactional
-    public void guardar(Libro libro) {
+    public void guardar(Libro libro){
         this.libroRepository.create(libro);
     }
 
-    @Transactional
-    public Libro buscar(Long id) {
+    public Libro buscarPorId(Long id){
         return this.libroRepository.read(id);
     }
 
-    @Transactional
-    public void actualizar(Libro libro) {
+    public void actualizar(Libro libro){
         this.libroRepository.update(libro);
     }
 
-    @Transactional
-    public void eliminar(Long id) {
+    public void eliminar(Long id){
         this.libroRepository.delete(id);
     }
+
 }

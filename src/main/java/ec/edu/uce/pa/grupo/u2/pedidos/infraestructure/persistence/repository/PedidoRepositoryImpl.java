@@ -18,7 +18,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
     }
 
     @Override
-    public Pedido read(Integer id) {
+    public Pedido read(Long id) {
         return this.entityManager.find(Pedido.class, id);
     }
 
@@ -28,7 +28,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
     }
 
     @Override
-    public void delete(Integer id) {
+    public void delete(Long id) {
         Pedido pedido = this.read(id);
         this.entityManager.remove(pedido);
     }

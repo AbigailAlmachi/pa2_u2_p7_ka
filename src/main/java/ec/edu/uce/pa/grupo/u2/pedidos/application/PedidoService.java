@@ -17,7 +17,7 @@ public class PedidoService {
         this.pedidoRepoitory.create(pedido);
     }
 
-    public Pedido buscarPorId(Integer id){
+    public Pedido buscarPorId(Long id){
         return this.pedidoRepoitory.read(id);
     }
 
@@ -25,7 +25,7 @@ public class PedidoService {
         this.pedidoRepoitory.update(pedido);
     }
 
-    public void eliminar(Integer id){
+    public void eliminar(Long id){
         this.pedidoRepoitory.delete(id);
     }
 
