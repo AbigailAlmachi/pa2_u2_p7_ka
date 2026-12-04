@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Tratamiento;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.TratamientoRepository;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
@@ -29,41 +30,13 @@ public class TratamientoRepositoryImpl implements TratamientoRepository {
     }
 
     @Override
-    public Optional<Tratamiento> readByNumber(String numero) {
+    public Optional<Tratamiento> readByNombre(String nombre) {
         TypedQuery<Tratamiento> query = this.entityManager.createQuery(
-            "SELECT t FROM Tratamiento t WHERE t.id = :numeroVariable",
+            "SELECT t FROM Tratamiento t WHERE t.nombre = :nombre",
             Tratamiento.class
         );
 
-        query.setParameter("numeroVariable", numero);
-
-        Tratamiento tratamiento = null;
-
-        if (!query.getResultList().isEmpty()) {
-            tratamiento = query.getResultList().get(0);
-        }
-
-        return Optional.ofNullable(tratamiento);
-    }
-
-    @Override
-    public List<Tratamiento> readAll() {
-        TypedQuery<Tratamiento> query = this.entityManager.createQuery(
-            "SELECT t FROM Tratamiento t",
-            Tratamiento.class
-        );
-
-        return query.getResultList();
-    }
-
-    @Override
-    public Optional<Tratamiento> readByNumberNative(String numero) {
-        Query query = this.entityManager.createNativeQuery(
-            "SELECT * FROM tratamientos t WHERE t.trat_id = :numero",
-            Tratamiento.class
-        );
-
-        query.setParameter("numero", numero);
+        query.setParameter("nombre", nombre);
 
         List<Tratamiento> resultados = query.getResultList();
 
@@ -75,10 +48,36 @@ public class TratamientoRepositoryImpl implements TratamientoRepository {
     }
 
     @Override
+    public List<Tratamiento> readAll() {
+        TypedQuery<Tratamiento> query = this.entityManager.createQuery(
+            "SELECT t FROM Tratamiento t", Tratamiento.class
+        );
+
+        return query.getResultList();
+    }
+
+    @Override
+    public Optional<Tratamiento> readByNombreNative(String nombre) {
+        Query query = this.entityManager.createNativeQuery(
+            "SELECT * FROM tratamientos t WHERE t.trat_nombre = :nombre",
+            Tratamiento.class
+        );
+
+        query.setParameter("nombre", nombre);
+
+        List<Tratamiento> resultados = query.getResultList();
+
+        if (resultados.isEmpty()) {
+            return Optional.empty();
+        }
+
+        return Optional.of((Tratamiento) resultados.get(0));
+    }
+
+    @Override
     public List<Tratamiento> readAllNative() {
         Query query = this.entityManager.createNativeQuery(
-            "SELECT * FROM tratamientos",
-            Tratamiento.class
+            "SELECT * FROM tratamientos", Tratamiento.class
         );
 
         return query.getResultList();

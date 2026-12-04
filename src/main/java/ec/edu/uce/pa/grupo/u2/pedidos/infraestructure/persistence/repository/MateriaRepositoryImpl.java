@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Materia;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.MateriaRepository;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
@@ -29,41 +30,13 @@ public class MateriaRepositoryImpl implements MateriaRepository {
     }
 
     @Override
-    public Optional<Materia> readByNumber(String numero) {
+    public Optional<Materia> readByNombre(String nombre) {
         TypedQuery<Materia> query = this.entityManager.createQuery(
-            "SELECT m FROM Materia m WHERE m.id = :numeroVariable",
+            "SELECT m FROM Materia m WHERE m.nombre = :nombre",
             Materia.class
         );
 
-        query.setParameter("numeroVariable", numero);
-
-        Materia materia = null;
-
-        if (!query.getResultList().isEmpty()) {
-            materia = query.getResultList().get(0);
-        }
-
-        return Optional.ofNullable(materia);
-    }
-
-    @Override
-    public List<Materia> readAll() {
-        TypedQuery<Materia> query = this.entityManager.createQuery(
-            "SELECT m FROM Materia m",
-            Materia.class
-        );
-
-        return query.getResultList();
-    }
-
-    @Override
-    public Optional<Materia> readByNumberNative(String numero) {
-        Query query = this.entityManager.createNativeQuery(
-            "SELECT * FROM materias m WHERE m.matt_id = :numero",
-            Materia.class
-        );
-
-        query.setParameter("numero", numero);
+        query.setParameter("nombre", nombre);
 
         List<Materia> resultados = query.getResultList();
 
@@ -75,10 +48,36 @@ public class MateriaRepositoryImpl implements MateriaRepository {
     }
 
     @Override
+    public List<Materia> readAll() {
+        TypedQuery<Materia> query = this.entityManager.createQuery(
+            "SELECT m FROM Materia m", Materia.class
+        );
+
+        return query.getResultList();
+    }
+
+    @Override
+    public Optional<Materia> readByNombreNative(String nombre) {
+        Query query = this.entityManager.createNativeQuery(
+            "SELECT * FROM materias m WHERE m.matt_nombre = :nombre",
+            Materia.class
+        );
+
+        query.setParameter("nombre", nombre);
+
+        List<Materia> resultados = query.getResultList();
+
+        if (resultados.isEmpty()) {
+            return Optional.empty();
+        }
+
+        return Optional.of((Materia) resultados.get(0));
+    }
+
+    @Override
     public List<Materia> readAllNative() {
         Query query = this.entityManager.createNativeQuery(
-            "SELECT * FROM materias",
-            Materia.class
+            "SELECT * FROM materias", Materia.class
         );
 
         return query.getResultList();

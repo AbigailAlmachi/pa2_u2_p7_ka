@@ -1,3 +1,4 @@
+
 package ec.edu.uce.pa.grupo.u2.pedidos.application;
 
 import java.util.List;
@@ -17,34 +18,34 @@ public class MateriaService {
     private MateriaRepository materiaRepository;
 
     public void guardar(Materia materia) {
-        this.materiaRepository.create(materia);
+        materiaRepository.create(materia);
     }
 
     public Optional<Materia> buscarPorId(String id) {
-        return this.materiaRepository.read(id);
+        return materiaRepository.read(id);
     }
 
-    public Optional<Materia> buscarPorNumero(String numero) {
-        return this.materiaRepository.readByNumber(numero);
+    public Optional<Materia> buscarPorNumero(String nombre) {
+        return materiaRepository.readByNombre(nombre);
+    }
+
+    public Optional<Materia> buscarPorNumeroNativo(String nombre) {
+        return materiaRepository.readByNombreNative(nombre);
     }
 
     public List<Materia> buscarTodos() {
-        return this.materiaRepository.readAll();
-    }
-
-    public Optional<Materia> buscarPorNumeroNativo(String numero) {
-        return this.materiaRepository.readByNumberNative(numero);
+        return materiaRepository.readAll();
     }
 
     public List<Materia> buscarTodosNativo() {
-        return this.materiaRepository.readAllNative();
+        return materiaRepository.readAllNative();
     }
 
     public void actualizar(Materia materia) {
-        this.materiaRepository.update(materia);
+        materiaRepository.update(materia);
     }
 
     public void eliminar(String id) {
-        this.materiaRepository.delete(id);
+        materiaRepository.delete(id);
     }
 }

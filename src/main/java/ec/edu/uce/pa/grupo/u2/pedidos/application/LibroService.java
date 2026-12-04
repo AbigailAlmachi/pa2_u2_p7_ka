@@ -18,34 +18,34 @@ public class LibroService {
     private LibroRepository libroRepository;
 
     public void guardar(Libro libro) {
-        this.libroRepository.create(libro);
+        libroRepository.create(libro);
     }
 
     public Optional<Libro> buscarPorId(String id) {
-        return this.libroRepository.read(id);
+        return libroRepository.read(id);
     }
 
-    public Optional<Libro> buscarPorNumero(String numero) {
-        return this.libroRepository.readByNumber(numero);
+    public Optional<Libro> buscarPorNumero(String titulo) {
+        return libroRepository.readByTitulo(titulo);
+    }
+
+    public Optional<Libro> buscarPorNumeroNativo(String titulo) {
+        return libroRepository.readByTituloNative(titulo);
     }
 
     public List<Libro> buscarTodos() {
-        return this.libroRepository.readAll();
-    }
-
-    public Optional<Libro> buscarPorNumeroNativo(String numero) {
-        return this.libroRepository.readByNumberNative(numero);
+        return libroRepository.readAll();
     }
 
     public List<Libro> buscarTodosNativo() {
-        return this.libroRepository.readAllNative();
+        return libroRepository.readAllNative();
     }
 
     public void actualizar(Libro libro) {
-        this.libroRepository.update(libro);
+        libroRepository.update(libro);
     }
 
     public void eliminar(String id) {
-        this.libroRepository.delete(id);
+        libroRepository.delete(id);
     }
 }

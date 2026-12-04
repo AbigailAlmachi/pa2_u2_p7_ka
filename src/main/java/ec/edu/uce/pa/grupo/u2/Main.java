@@ -51,143 +51,127 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
 
-        System.out.println("Hello from Quarkus!");
+        System.out.println("----------------------------------------------------------------------------");
 
-        // ===================== PEDIDO =====================
-        System.out.println("-------------------------Pedido------------------------------");
+        Optional<Pedido> pedido = pedidoService.buscarPorNumero("PED-001");
 
-        Optional<Pedido> pedido = pedidoService.buscarPorId("2");
-        pedido.ifPresentOrElse(
-                p -> System.out.println("Pedido encontrado: " + p),
-                () -> System.out.println("Pedido no encontrado"));
+        if (pedido.isPresent()) {
+            System.out.println("Pedido encontrado: " + pedido.get());
+        } else {
+            System.out.println("Pedido no encontrado");
+        }
 
-        Optional<Pedido> pedidoNumero = pedidoService.buscarPorNumero("PED-001");
-        pedidoNumero.ifPresentOrElse(
-                p -> System.out.println("Pedido encontrado por numero: " + p),
-                () -> System.out.println("Pedido no encontrado por numero"));
+        System.out.println("\n--- BUSQUEDA NATIVA ---");
 
         Optional<Pedido> pedidoNativo = pedidoService.buscarPorNumeroNativo("PED-001");
-        pedidoNativo.ifPresentOrElse(
-                p -> System.out.println("Pedido encontrado por numero nativo: " + p),
-                () -> System.out.println("Pedido no encontrado por numero nativo"));
 
-        List<Pedido> pedidosNativos = pedidoService.buscarTodosNativo();
-        pedidosNativos.forEach(System.out::println);
+        if (pedidoNativo.isPresent()) {
+            System.out.println("Pedido nativo: " + pedidoNativo.get());
+        } else {
+            System.out.println("Pedido no encontrado");
+        }
 
-        Optional<Pedido> pedidoNamed = pedidoService.buscarPorNumeroNamed("PED-002");
-        pedidoNamed.ifPresentOrElse(
-                p -> System.out.println("Pedido encontrado por numero Named: " + p),
-                () -> System.out.println("Pedido no encontrado por numero Named"));
+        System.out.println("\n--- TODOS LOS PEDIDOS ---");
 
-        Optional<Pedido> pedidoProducto = pedidoService.buscarPorNumeroNamed("Laptop HP");
-        pedidoProducto.ifPresentOrElse(
-                p -> System.out.println("Pedido encontrado por producto Named: " + p),
-                () -> System.out.println("Pedido no encontrado por producto Named"));
+        List<Pedido> pedidos = pedidoService.buscarTodosNativo();
 
-        // ===================== AUTOR =====================
-        System.out.println("-------------------------Autor------------------------------");
+        for (Pedido p : pedidos) {
+            System.out.println(p);
+        }
 
-        Optional<Autor> autor = autorService.buscarPorId("2");
-        autor.ifPresentOrElse(
-                a -> System.out.println("Autor encontrado: " + a),
-                () -> System.out.println("Autor no encontrado"));
+        System.out.println("-----------------------------------------------------------");
 
-        Optional<Autor> autorNumero = autorService.buscarPorNumero("2");
-        autorNumero.ifPresentOrElse(
-                a -> System.out.println("Autor encontrado por id: " + a),
-                () -> System.out.println("Autor no encontrado por id"));
+        Optional<Autor> autor = autorService.buscarPorId("AUT-001");
 
-        Optional<Autor> autorNativo = autorService.buscarPorNumeroNativo("2");
-        autorNativo.ifPresentOrElse(
-                a -> System.out.println("Autor encontrado por id nativo: " + a),
-                () -> System.out.println("Autor no encontrado por id nativo"));
+        if (autor.isPresent()) {
+            System.out.println("Autor encontrado: " + autor.get());
+        } else {
+            System.out.println("Autor no encontrado");
+        }
 
-        List<Autor> autoresNativos = autorService.buscarTodosNativo();
-        autoresNativos.forEach(System.out::println);
+        System.out.println("\n--- TODOS LOS AUTORES ---");
 
-        // ===================== LIBRO =====================
-        System.out.println("-------------------------Libro------------------------------");
+        List<Autor> autores = autorService.buscarTodos();
 
-        Optional<Libro> libro = libroService.buscarPorId("2");
-        libro.ifPresentOrElse(
-                l -> System.out.println("Libro encontrado: " + l),
-                () -> System.out.println("Libro no encontrado"));
+        for (Autor a : autores) {
+            System.out.println(a);
+        }
 
-        Optional<Libro> libroNumero = libroService.buscarPorNumero("2");
-        libroNumero.ifPresentOrElse(
-                l -> System.out.println("Libro encontrado por id: " + l),
-                () -> System.out.println("Libro no encontrado por id"));
+        System.out.println(
+                "-----------------------------------------------------------------------------------------------");
 
-        Optional<Libro> libroNativo = libroService.buscarPorNumeroNativo("2");
-        libroNativo.ifPresentOrElse(
-                l -> System.out.println("Libro encontrado por id nativo: " + l),
-                () -> System.out.println("Libro no encontrado por id nativo"));
+        Optional<Libro> libro = libroService.buscarPorId("LIB-001");
 
-        List<Libro> librosNativos = libroService.buscarTodosNativo();
-        librosNativos.forEach(System.out::println);
+        if (libro.isPresent()) {
+            System.out.println("Libro encontrado: " + libro.get());
+        } else {
+            System.out.println("Libro no encontrado");
+        }
 
-        // ===================== MASCOTA =====================
-        System.out.println("-------------------------Mascota------------------------------");
+        System.out.println("\n--- TODOS LOS LIBROS ---");
 
-        Optional<Mascota> mascota = mascotaService.buscarPorId("2");
-        mascota.ifPresentOrElse(
-                m -> System.out.println("Mascota encontrada: " + m),
-                () -> System.out.println("Mascota no encontrada"));
+        List<Libro> libros = libroService.buscarTodos();
 
-        Optional<Mascota> mascotaNumero = mascotaService.buscarPorNumero("2");
-        mascotaNumero.ifPresentOrElse(
-                m -> System.out.println("Mascota encontrada por id: " + m),
-                () -> System.out.println("Mascota no encontrada por id"));
+        for (Libro l : libros) {
+            System.out.println(l);
+        }
 
-        Optional<Mascota> mascotaNativa = mascotaService.buscarPorNumeroNativo("2");
-        mascotaNativa.ifPresentOrElse(
-                m -> System.out.println("Mascota encontrada por id nativo: " + m),
-                () -> System.out.println("Mascota no encontrada por id nativo"));
+        System.out.println(
+                "-----------------------------------------------------------------------------------------------");
 
-        List<Mascota> mascotasNativas = mascotaService.buscarTodosNativo();
-        mascotasNativas.forEach(System.out::println);
+        Optional<Mascota> mascota = mascotaService.buscarPorId("MAS-001");
 
-        // ===================== MATERIA =====================
-        System.out.println("-------------------------Materia------------------------------");
+        if (mascota.isPresent()) {
+            System.out.println("Mascota encontrada: " + mascota.get());
+        } else {
+            System.out.println("Mascota no encontrada");
+        }
 
-        Optional<Materia> materia = materiaService.buscarPorId("2");
-        materia.ifPresentOrElse(
-                m -> System.out.println("Materia encontrada: " + m),
-                () -> System.out.println("Materia no encontrada"));
+        System.out.println("\n--- TODAS LAS MASCOTAS ---");
 
-        Optional<Materia> materiaNumero = materiaService.buscarPorNumero("2");
-        materiaNumero.ifPresentOrElse(
-                m -> System.out.println("Materia encontrada por id: " + m),
-                () -> System.out.println("Materia no encontrada por id"));
+        List<Mascota> mascotas = mascotaService.buscarTodos();
 
-        Optional<Materia> materiaNativa = materiaService.buscarPorNumeroNativo("2");
-        materiaNativa.ifPresentOrElse(
-                m -> System.out.println("Materia encontrada por id nativo: " + m),
-                () -> System.out.println("Materia no encontrada por id nativo"));
+        for (Mascota m : mascotas) {
+            System.out.println(m);
+        }
 
-        List<Materia> materiasNativas = materiaService.buscarTodosNativo();
-        materiasNativas.forEach(System.out::println);
+        System.out.println(
+                "-----------------------------------------------------------------------------------------------");
 
-        // ===================== TRATAMIENTO =====================
-        System.out.println("-------------------------Tratamiento------------------------------");
+        Optional<Materia> materia = materiaService.buscarPorId("MAT-001");
 
-        Optional<Tratamiento> tratamiento = tratamientoService.buscarPorId("2");
-        tratamiento.ifPresentOrElse(
-                t -> System.out.println("Tratamiento encontrado: " + t),
-                () -> System.out.println("Tratamiento no encontrado"));
+        if (materia.isPresent()) {
+            System.out.println("Materia encontrada: " + materia.get());
+        } else {
+            System.out.println("Materia no encontrada");
+        }
 
-        Optional<Tratamiento> tratamientoNumero = tratamientoService.buscarPorNumero("2");
-        tratamientoNumero.ifPresentOrElse(
-                t -> System.out.println("Tratamiento encontrado por id: " + t),
-                () -> System.out.println("Tratamiento no encontrado por id"));
+        System.out.println("\n--- TODAS LAS MATERIAS ---");
 
-        Optional<Tratamiento> tratamientoNativo = tratamientoService.buscarPorNumeroNativo("2");
-        tratamientoNativo.ifPresentOrElse(
-                t -> System.out.println("Tratamiento encontrado por id nativo: " + t),
-                () -> System.out.println("Tratamiento no encontrado por id nativo"));
+        List<Materia> materias = materiaService.buscarTodos();
 
-        List<Tratamiento> tratamientosNativos = tratamientoService.buscarTodosNativo();
-        tratamientosNativos.forEach(System.out::println);
+        for (Materia m : materias) {
+            System.out.println(m);
+        }
+
+        System.out.println(
+                "---------------------------------------------------------------------------------------------");
+
+        Optional<Tratamiento> tratamiento = tratamientoService.buscarPorId("TRA-001");
+
+        if (tratamiento.isPresent()) {
+            System.out.println("Tratamiento encontrado: " + tratamiento.get());
+        } else {
+            System.out.println("Tratamiento no encontrado");
+        }
+
+        System.out.println("\n--- TODOS LOS TRATAMIENTOS ---");
+
+        List<Tratamiento> tratamientos = tratamientoService.buscarTodos();
+
+        for (Tratamiento t : tratamientos) {
+            System.out.println(t);
+        }
 
         return 0;
     }

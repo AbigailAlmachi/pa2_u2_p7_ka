@@ -1,4 +1,3 @@
-
 package ec.edu.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
 import java.util.List;
@@ -6,6 +5,7 @@ import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Autor;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.AutorRepository;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
@@ -30,72 +30,58 @@ public class AutorRepositoryImpl implements AutorRepository {
     }
 
     @Override
-public Optional<Autor> readByNumber(String numero) {
-    TypedQuery<Autor> query = entityManager.createQuery(
-        "SELECT a FROM Autor a WHERE a.id = :numeroVariable",
-        Autor.class
-    );
+    public Optional<Autor> readByNombre(String nombre) {
+        TypedQuery<Autor> query = this.entityManager.createQuery(
+            "SELECT a FROM Autor a WHERE a.nombre = :nombre",
+            Autor.class
+        );
 
-    query.setParameter("numeroVariable", numero);
+        query.setParameter("nombre", nombre);
 
-    List<Autor> resultados = query.getResultList();
+        List<Autor> resultados = query.getResultList();
 
-    return resultados.isEmpty()
-        ? Optional.empty()
-        : Optional.of(resultados.get(0));
-}
+        if (resultados.isEmpty()) {
+            return Optional.empty();
+        }
+
+        return Optional.of(resultados.get(0));
+    }
 
     @Override
     public List<Autor> readAll() {
         TypedQuery<Autor> query = this.entityManager.createQuery(
-            "SELECT a FROM Autor a",
-            Autor.class
+            "SELECT a FROM Autor a", Autor.class
         );
 
         return query.getResultList();
     }
 
     @Override
-    public Optional<Autor> readByNumberNative(String numero) {
+    public Optional<Autor> readByNombreNative(String nombre) {
         Query query = this.entityManager.createNativeQuery(
-            "SELECT * FROM autores a WHERE a.autt_id = :numero",
+            "SELECT * FROM autores a WHERE a.autt_nombre = :nombre",
             Autor.class
         );
 
-        query.setParameter("numero", numero);
+        query.setParameter("nombre", nombre);
 
         List<Autor> resultados = query.getResultList();
 
-        return resultados.isEmpty()
-            ? Optional.empty()
-            : Optional.of(resultados.get(0));
+        if (resultados.isEmpty()) {
+            return Optional.empty();
+        }
+
+        return Optional.of((Autor) resultados.get(0));
     }
 
     @Override
     public List<Autor> readAllNative() {
         Query query = this.entityManager.createNativeQuery(
-            "SELECT * FROM autores",
-            Autor.class
+            "SELECT * FROM autores", Autor.class
         );
 
         return query.getResultList();
     }
-
-    @Override
-public Optional<Autor> readByNameNamed(String nombre) {
-    TypedQuery<Autor> query = entityManager.createNamedQuery(
-        "Autor.buscarPorNombre",
-        Autor.class
-    );
-
-    query.setParameter("nombre", nombre);
-
-    List<Autor> resultados = query.getResultList();
-
-    return resultados.isEmpty()
-        ? Optional.empty()
-        : Optional.of(resultados.get(0));
-}
 
     @Override
     public void update(Autor autor) {

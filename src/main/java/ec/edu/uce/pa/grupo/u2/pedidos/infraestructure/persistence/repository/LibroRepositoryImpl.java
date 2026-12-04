@@ -1,4 +1,3 @@
-
 package ec.edu.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
 import java.util.List;
@@ -6,6 +5,7 @@ import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Libro;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.LibroRepository;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
@@ -30,52 +30,54 @@ public class LibroRepositoryImpl implements LibroRepository {
     }
 
     @Override
-    public Optional<Libro> readByNumber(String numero) {
+    public Optional<Libro> readByTitulo(String titulo) {
         TypedQuery<Libro> query = this.entityManager.createQuery(
-            "SELECT l FROM Libro l WHERE l.id = :numeroVariable",
+            "SELECT l FROM Libro l WHERE l.titulo = :titulo",
             Libro.class
         );
 
-        query.setParameter("numeroVariable", numero);
+        query.setParameter("titulo", titulo);
 
         List<Libro> resultados = query.getResultList();
 
-        return resultados.isEmpty()
-            ? Optional.empty()
-            : Optional.of(resultados.get(0));
+        if (resultados.isEmpty()) {
+            return Optional.empty();
+        }
+
+        return Optional.of(resultados.get(0));
     }
 
     @Override
     public List<Libro> readAll() {
         TypedQuery<Libro> query = this.entityManager.createQuery(
-            "SELECT l FROM Libro l",
-            Libro.class
+            "SELECT l FROM Libro l", Libro.class
         );
 
         return query.getResultList();
     }
 
     @Override
-    public Optional<Libro> readByNumberNative(String numero) {
+    public Optional<Libro> readByTituloNative(String titulo) {
         Query query = this.entityManager.createNativeQuery(
-            "SELECT * FROM libros l WHERE l.libb_id = :numero",
+            "SELECT * FROM libros l WHERE l.libb_titulo = :titulo",
             Libro.class
         );
 
-        query.setParameter("numero", numero);
+        query.setParameter("titulo", titulo);
 
         List<Libro> resultados = query.getResultList();
 
-        return resultados.isEmpty()
-            ? Optional.empty()
-            : Optional.of(resultados.get(0));
+        if (resultados.isEmpty()) {
+            return Optional.empty();
+        }
+
+        return Optional.of((Libro) resultados.get(0));
     }
 
     @Override
     public List<Libro> readAllNative() {
         Query query = this.entityManager.createNativeQuery(
-            "SELECT * FROM libros",
-            Libro.class
+            "SELECT * FROM libros", Libro.class
         );
 
         return query.getResultList();

@@ -2,7 +2,6 @@ package ec.edu.uce.pa.grupo.u2.pedidos.domain.repository;
 
 import java.util.List;
 import java.util.Optional;
-
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Tratamiento;
 
 public interface TratamientoRepository {
@@ -11,11 +10,11 @@ public interface TratamientoRepository {
 
     public Optional<Tratamiento> read(String id);
 
-    public Optional<Tratamiento> readByNumber(String numero);
+    public Optional<Tratamiento> readByNombre(String nombre);
 
     public List<Tratamiento> readAll();
 
-    public Optional<Tratamiento> readByNumberNative(String numero);
+    public Optional<Tratamiento> readByNombreNative(String nombre);
 
     public List<Tratamiento> readAllNative();
 

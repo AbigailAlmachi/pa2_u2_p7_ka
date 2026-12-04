@@ -1,3 +1,4 @@
+
 package ec.edu.uce.pa.grupo.u2.pedidos.application;
 
 import java.util.List;
@@ -17,34 +18,34 @@ public class TratamientoService {
     private TratamientoRepository tratamientoRepository;
 
     public void guardar(Tratamiento tratamiento) {
-        this.tratamientoRepository.create(tratamiento);
+        tratamientoRepository.create(tratamiento);
     }
 
     public Optional<Tratamiento> buscarPorId(String id) {
-        return this.tratamientoRepository.read(id);
+        return tratamientoRepository.read(id);
     }
 
-    public Optional<Tratamiento> buscarPorNumero(String numero) {
-        return this.tratamientoRepository.readByNumber(numero);
+    public Optional<Tratamiento> buscarPorNumero(String nombre) {
+        return tratamientoRepository.readByNombre(nombre);
+    }
+
+    public Optional<Tratamiento> buscarPorNumeroNativo(String nombre) {
+        return tratamientoRepository.readByNombreNative(nombre);
     }
 
     public List<Tratamiento> buscarTodos() {
-        return this.tratamientoRepository.readAll();
-    }
-
-    public Optional<Tratamiento> buscarPorNumeroNativo(String numero) {
-        return this.tratamientoRepository.readByNumberNative(numero);
+        return tratamientoRepository.readAll();
     }
 
     public List<Tratamiento> buscarTodosNativo() {
-        return this.tratamientoRepository.readAllNative();
+        return tratamientoRepository.readAllNative();
     }
 
     public void actualizar(Tratamiento tratamiento) {
-        this.tratamientoRepository.update(tratamiento);
+        tratamientoRepository.update(tratamiento);
     }
 
     public void eliminar(String id) {
-        this.tratamientoRepository.delete(id);
+        tratamientoRepository.delete(id);
     }
 }

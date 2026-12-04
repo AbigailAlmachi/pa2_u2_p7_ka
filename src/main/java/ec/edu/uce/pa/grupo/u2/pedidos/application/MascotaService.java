@@ -18,34 +18,34 @@ public class MascotaService {
     private MascotaRepository mascotaRepository;
 
     public void guardar(Mascota mascota) {
-        this.mascotaRepository.create(mascota);
+        mascotaRepository.create(mascota);
     }
 
     public Optional<Mascota> buscarPorId(String id) {
-        return this.mascotaRepository.read(id);
+        return mascotaRepository.read(id);
     }
 
-    public Optional<Mascota> buscarPorNumero(String numero) {
-        return this.mascotaRepository.readByNumber(numero);
+    public Optional<Mascota> buscarPorNumero(String nombre) {
+        return mascotaRepository.readByNombre(nombre);
+    }
+
+    public Optional<Mascota> buscarPorNumeroNativo(String nombre) {
+        return mascotaRepository.readByNombreNative(nombre);
     }
 
     public List<Mascota> buscarTodos() {
-        return this.mascotaRepository.readAll();
-    }
-
-    public Optional<Mascota> buscarPorNumeroNativo(String numero) {
-        return this.mascotaRepository.readByNumberNative(numero);
+        return mascotaRepository.readAll();
     }
 
     public List<Mascota> buscarTodosNativo() {
-        return this.mascotaRepository.readAllNative();
+        return mascotaRepository.readAllNative();
     }
 
     public void actualizar(Mascota mascota) {
-        this.mascotaRepository.update(mascota);
+        mascotaRepository.update(mascota);
     }
 
     public void eliminar(String id) {
-        this.mascotaRepository.delete(id);
+        mascotaRepository.delete(id);
     }
 }

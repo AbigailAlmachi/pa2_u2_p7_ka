@@ -18,42 +18,50 @@ public class PedidoService {
     private PedidoRepository pedidoRepoitory;
 
     public void guardar(Pedido pedido) {
-        pedidoRepoitory.create(pedido);
+        this.pedidoRepoitory.create(pedido);
     }
 
     public Optional<Pedido> buscarPorId(String id) {
-        return pedidoRepoitory.read(id);
+        return this.pedidoRepoitory.read(id);
     }
 
     public Optional<Pedido> buscarPorNumero(String numero) {
-        return pedidoRepoitory.readByNumber(numero);
+        return this.pedidoRepoitory.readByNumber(numero);
     }
 
     public List<Pedido> buscarTodos() {
-        return pedidoRepoitory.readAll();
+        return this.pedidoRepoitory.readAll();
     }
 
     public Optional<Pedido> buscarPorNumeroNativo(String numero) {
-        return pedidoRepoitory.readByNumberNative(numero);
+        return this.pedidoRepoitory.readByNumberNative(numero);
     }
 
     public Optional<Pedido> buscarPorNumeroNamed(String numero) {
-        return pedidoRepoitory.readByNumberNamed(numero);
+        return this.pedidoRepoitory.readByNumberNamed(numero);
     }
 
     public Optional<Pedido> buscarPorProductorNamed(String producto) {
-        return pedidoRepoitory.readByProductNamed(producto);
+        return this.pedidoRepoitory.readByProductNamed(producto);
+    }
+
+    public Optional<Pedido> buscarPorNumeroNamedNative(String numero) {
+        return this.pedidoRepoitory.readByNumberNamedNative(numero);
+    }
+
+    public Optional<Pedido> buscarPorProductorNamedNative(String producto) {
+        return this.pedidoRepoitory.readByProductNamedNative(producto);
     }
 
     public List<Pedido> buscarTodosNativo() {
-        return pedidoRepoitory.readAllNative();
+        return this.pedidoRepoitory.readAllNative();
     }
 
     public void actualizar(Pedido pedido) {
-        pedidoRepoitory.update(pedido);
+        this.pedidoRepoitory.update(pedido);
     }
 
     public void eliminar(String id) {
-        pedidoRepoitory.delete(id);
+        this.pedidoRepoitory.delete(id);
     }
 }

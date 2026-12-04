@@ -1,3 +1,4 @@
+
 package ec.edu.uce.pa.grupo.u2.pedidos.domain.repository;
 
 import java.util.List;
@@ -14,12 +15,16 @@ public interface PedidoRepository {
     public Optional<Pedido> readByNumber(String numero);
 
     public List<Pedido> readAll();
-    
+
     public Optional<Pedido> readByNumberNative(String numero);
 
     public Optional<Pedido> readByNumberNamed(String numero);
 
     public Optional<Pedido> readByProductNamed(String producto);
+
+    public Optional<Pedido> readByNumberNamedNative(String numero);
+
+    public Optional<Pedido> readByProductNamedNative(String producto);
 
     public List<Pedido> readAllNative();
 

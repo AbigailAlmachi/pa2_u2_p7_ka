@@ -18,38 +18,34 @@ public class AutorService {
     private AutorRepository autorRepository;
 
     public void guardar(Autor autor) {
-        this.autorRepository.create(autor);
+        autorRepository.create(autor);
     }
 
     public Optional<Autor> buscarPorId(String id) {
-        return this.autorRepository.read(id);
+        return autorRepository.read(id);
     }
 
-    public Optional<Autor> buscarPorNumero(String numero) {
-        return this.autorRepository.readByNumber(numero);
+    public Optional<Autor> buscarPorNumero(String nombre) {
+        return autorRepository.readByNombre(nombre);
+    }
+
+    public Optional<Autor> buscarPorNumeroNativo(String nombre) {
+        return autorRepository.readByNombreNative(nombre);
     }
 
     public List<Autor> buscarTodos() {
-        return this.autorRepository.readAll();
-    }
-
-    public Optional<Autor> buscarPorNumeroNativo(String numero) {
-        return this.autorRepository.readByNumberNative(numero);
+        return autorRepository.readAll();
     }
 
     public List<Autor> buscarTodosNativo() {
-        return this.autorRepository.readAllNative();
-    }
-
-    public Optional<Autor> buscarPorNombreNamed(String nombre) {
-        return this.autorRepository.readByNameNamed(nombre);
+        return autorRepository.readAllNative();
     }
 
     public void actualizar(Autor autor) {
-        this.autorRepository.update(autor);
+        autorRepository.update(autor);
     }
 
     public void eliminar(String id) {
-        this.autorRepository.delete(id);
+        autorRepository.delete(id);
     }
 }
