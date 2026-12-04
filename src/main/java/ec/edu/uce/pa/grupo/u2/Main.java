@@ -6,11 +6,11 @@ import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedidos.application.PedidoService;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
+import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.AuditoriaRepository;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
-
 @QuarkusMain
 public class Main implements QuarkusApplication {
 
@@ -34,31 +34,6 @@ public class Main implements QuarkusApplication {
 
         pedidoService.guardar(pedido);
 
-        /*
-         * Optional<Pedido> pedido2 = this.pedidoService.buscarPorId("2");
-         * 
-         * 
-         * if (pedido2.isPresent()) {
-         * System.out.println("Pedido encontrado: " + pedido2.get());
-         * } else {
-         * System.out.println("Pedido no encontrado");
-         * }
-         * 
-         * Optional<Pedido> pedidoByNumber =
-         * this.pedidoService.buscarPorNumero("PED-001");
-         * 
-         * if (pedidoByNumber.isPresent()) {
-         * System.out.println("Pedido encontrado por numero: " + pedidoByNumber.get());
-         * } else {
-         * System.out.println("Pedido no encontrado por numero");
-         * }
-         * 
-         * 
-         * List<Pedido> lp = this.pedidoService.buscarTodos();
-         * 
-         * lp.forEach(System.out::println);
-         */
-
         Optional<Pedido> pedidoByNumberNativo = this.pedidoService.buscarPorNumeroNativo("PED-001");
 
         if (pedidoByNumberNativo.isPresent()) {
@@ -66,67 +41,6 @@ public class Main implements QuarkusApplication {
         } else {
             System.out.println("Pedido no encontrado por numero");
         }
-
-        List<Pedido> lp = this.pedidoService.buscarTodosNativo();
-
-        lp.forEach(System.out::println);
-
-        Optional<Pedido> pedidoByNumberNamed = this.pedidoService.buscarPorNumeroNamed("PED-002");
-        if (pedidoByNumberNamed.isPresent()) {
-            System.out.println("Pedido encontrado por numero Named: " + pedidoByNumberNamed.get());
-        } else {
-            System.out.println("Pedido no encontrado por numero");
-        }
-
-        Optional<Pedido> pedidoByProductNamed = this.pedidoService.buscarPorProductorNamed("Laptop HP");
-        if (pedidoByProductNamed.isPresent()) {
-            System.out.println("Pedido encontrado por producto Named: " + pedidoByProductNamed.get());
-        } else {
-            System.out.println("Pedido no encontrado por producto");
-        }
-
-        // READ By Number
-        Optional<Pedido> pedidoByNumber = this.pedidoService.buscarPorNumeroNamedNative("PED-001");
-        if (pedidoByNumber.isPresent()) {
-            System.out.println("Pedido encontrado por número: " + pedidoByNumber.get());
-        } else {
-            System.out.println("Pedido no encontrado por número");
-        }
-
-        // READ By Product
-        Optional<Pedido> pedidoByProduct = this.pedidoService.buscarPorNumeroNamedNative("Laptop HP");
-        if (pedidoByProduct.isPresent()) {
-            System.out.println("Pedido encontrado por producto: " + pedidoByProduct.get());
-        } else {
-            System.out.println("Pedido no encontrado por producto");
-        }
-
-        Optional<Pedido> pedidoByNumberCriteria = this.pedidoService.buscarPorNumeroCriteria("PED-001");
-        if (pedidoByNumberCriteria.isPresent()) {
-            System.out.println("Pedido encontrado por número Criteria: " + pedidoByNumberCriteria.get());
-        } else {
-            System.out.println("Pedido no encontrado por número Criteria");
-        }
-
-        Optional<Pedido> pedidoByProductCriteria = this.pedidoService.buscarPorProductorNamedNative("Laptop HP");
-        if (pedidoByProductCriteria.isPresent()) {
-            System.out.println("Pedido encontrado por producto Criteria: " + pedidoByProductCriteria.get());
-        } else {
-            System.out.println("Pedido no encontrado por producto Criteria");
-        }
-
-         List<Pedido> lista1 = this.pedidoService.buscarTodosFiltros("PED-001", null, null);
-        lista1.forEach(System.out::println);
-
-        List<Pedido> lista2 = this.pedidoService.buscarTodosFiltros(null, "laptop", null);
-        lista2.forEach(System.out::println);
-
-        List<Pedido> lista3 = this.pedidoService.buscarTodosFiltros(null, null, 100.0);
-        lista3.forEach(System.out::println);
-
-        List<Pedido> lista4 = this.pedidoService.buscarTodosFiltros("PED-001", "laptop", 100.0);
-        lista4.forEach(System.out::println);
-
 
         return 0;
     }
