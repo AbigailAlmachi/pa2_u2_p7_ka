@@ -1,3 +1,4 @@
+
 package ec.edu.uce.pa.grupo.u2.pedidos.application;
 
 import java.util.List;
@@ -17,35 +18,42 @@ public class PedidoService {
     private PedidoRepository pedidoRepoitory;
 
     public void guardar(Pedido pedido) {
-        this.pedidoRepoitory.create(pedido);
+        pedidoRepoitory.create(pedido);
     }
 
     public Optional<Pedido> buscarPorId(String id) {
-        return this.pedidoRepoitory.read(id);
+        return pedidoRepoitory.read(id);
     }
 
     public Optional<Pedido> buscarPorNumero(String numero) {
-        return this.pedidoRepoitory.readByNumber(numero);
+        return pedidoRepoitory.readByNumber(numero);
     }
 
     public List<Pedido> buscarTodos() {
-        return this.pedidoRepoitory.readAll();
+        return pedidoRepoitory.readAll();
     }
 
-    
     public Optional<Pedido> buscarPorNumeroNativo(String numero) {
-        return this.pedidoRepoitory.readByNumberNative(numero);
+        return pedidoRepoitory.readByNumberNative(numero);
+    }
+
+    public Optional<Pedido> buscarPorNumeroNamed(String numero) {
+        return pedidoRepoitory.readByNumberNamed(numero);
+    }
+
+    public Optional<Pedido> buscarPorProductorNamed(String producto) {
+        return pedidoRepoitory.readByProductNamed(producto);
     }
 
     public List<Pedido> buscarTodosNativo() {
-        return this.pedidoRepoitory.readAllNative();
+        return pedidoRepoitory.readAllNative();
     }
 
     public void actualizar(Pedido pedido) {
-        this.pedidoRepoitory.update(pedido);
+        pedidoRepoitory.update(pedido);
     }
 
     public void eliminar(String id) {
-        this.pedidoRepoitory.delete(id);
+        pedidoRepoitory.delete(id);
     }
 }

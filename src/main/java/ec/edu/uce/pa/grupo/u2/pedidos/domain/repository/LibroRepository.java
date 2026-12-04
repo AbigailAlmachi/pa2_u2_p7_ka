@@ -1,3 +1,4 @@
+
 package ec.edu.uce.pa.grupo.u2.pedidos.domain.repository;
 
 import java.util.List;
@@ -7,19 +8,19 @@ import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Libro;
 
 public interface LibroRepository {
 
-    public void create(Libro libro);
+    void create(Libro libro);
 
-    public Optional<Libro> read(String id);
+    Optional<Libro> read(String id);
 
-    public Optional<Libro> readByNumber(String numero);
+    Optional<Libro> readByNumber(String numero);
 
-    public List<Libro> readAll();
+    List<Libro> readAll();
 
-    public Optional<Libro> readByNumberNative(String numero);
+    Optional<Libro> readByNumberNative(String numero);
 
-    public List<Libro> readAllNative();
+    List<Libro> readAllNative();
 
-    public void update(Libro libro);
+    void update(Libro libro);
 
-    public void delete(String id);
+    void delete(String id);
 }

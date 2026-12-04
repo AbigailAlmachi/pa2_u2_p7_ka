@@ -1,3 +1,4 @@
+
 package ec.edu.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
 import java.util.List;
@@ -11,7 +12,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
-@ApplicationScoped 
+@ApplicationScoped
 public class LibroRepositoryImpl implements LibroRepository {
 
     @Inject
@@ -29,15 +30,25 @@ public class LibroRepositoryImpl implements LibroRepository {
     }
 
     @Override
-    public Optional<Libro> readByNumber(String id) {
-        Libro libro = this.entityManager.find(Libro.class, id);
-        return Optional.ofNullable(libro);
+    public Optional<Libro> readByNumber(String numero) {
+        TypedQuery<Libro> query = this.entityManager.createQuery(
+            "SELECT l FROM Libro l WHERE l.id = :numeroVariable",
+            Libro.class
+        );
+
+        query.setParameter("numeroVariable", numero);
+
+        List<Libro> resultados = query.getResultList();
+
+        return resultados.isEmpty()
+            ? Optional.empty()
+            : Optional.of(resultados.get(0));
     }
 
     @Override
     public List<Libro> readAll() {
         TypedQuery<Libro> query = this.entityManager.createQuery(
-            "SELECT p FROM Libro p",
+            "SELECT l FROM Libro l",
             Libro.class
         );
 
@@ -46,7 +57,6 @@ public class LibroRepositoryImpl implements LibroRepository {
 
     @Override
     public Optional<Libro> readByNumberNative(String numero) {
-
         Query query = this.entityManager.createNativeQuery(
             "SELECT * FROM libros l WHERE l.libb_id = :numero",
             Libro.class
@@ -56,17 +66,15 @@ public class LibroRepositoryImpl implements LibroRepository {
 
         List<Libro> resultados = query.getResultList();
 
-        if (resultados.isEmpty()) {
-            return Optional.empty();
-        }
-
-        return Optional.of(resultados.get(0));
+        return resultados.isEmpty()
+            ? Optional.empty()
+            : Optional.of(resultados.get(0));
     }
 
     @Override
     public List<Libro> readAllNative() {
         Query query = this.entityManager.createNativeQuery(
-            "SELECT * FROM libros l",
+            "SELECT * FROM libros",
             Libro.class
         );
 
@@ -80,7 +88,7 @@ public class LibroRepositoryImpl implements LibroRepository {
 
     @Override
     public void delete(String id) {
-        Optional<Libro> query = this.read(id);
-        query.ifPresent(this.entityManager::remove);
+        Optional<Libro> libro = this.read(id);
+        libro.ifPresent(this.entityManager::remove);
     }
 }

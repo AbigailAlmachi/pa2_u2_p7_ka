@@ -29,27 +29,41 @@ public class TratamientoRepositoryImpl implements TratamientoRepository {
     }
 
     @Override
-    public Optional<Tratamiento> readByNumber(String id) {
-        Tratamiento tratamiento = this.entityManager.find(Tratamiento.class, id);
+    public Optional<Tratamiento> readByNumber(String numero) {
+        TypedQuery<Tratamiento> query = this.entityManager.createQuery(
+            "SELECT t FROM Tratamiento t WHERE t.id = :numeroVariable",
+            Tratamiento.class
+        );
+
+        query.setParameter("numeroVariable", numero);
+
+        Tratamiento tratamiento = null;
+
+        if (!query.getResultList().isEmpty()) {
+            tratamiento = query.getResultList().get(0);
+        }
+
         return Optional.ofNullable(tratamiento);
     }
 
     @Override
     public List<Tratamiento> readAll() {
         TypedQuery<Tratamiento> query = this.entityManager.createQuery(
-                "SELECT p FROM Tratamiento p",
-                Tratamiento.class);
+            "SELECT t FROM Tratamiento t",
+            Tratamiento.class
+        );
 
         return query.getResultList();
     }
 
     @Override
-    public Optional<Tratamiento> readByNumberNative(String id) {
+    public Optional<Tratamiento> readByNumberNative(String numero) {
         Query query = this.entityManager.createNativeQuery(
-                "SELECT * FROM tratamientos WHERE trat_id = :id",
-                Tratamiento.class);
+            "SELECT * FROM tratamientos t WHERE t.trat_id = :numero",
+            Tratamiento.class
+        );
 
-        query.setParameter("id", id);
+        query.setParameter("numero", numero);
 
         List<Tratamiento> resultados = query.getResultList();
 
@@ -63,8 +77,9 @@ public class TratamientoRepositoryImpl implements TratamientoRepository {
     @Override
     public List<Tratamiento> readAllNative() {
         Query query = this.entityManager.createNativeQuery(
-                "SELECT * FROM tratamientos",
-                Tratamiento.class);
+            "SELECT * FROM tratamientos",
+            Tratamiento.class
+        );
 
         return query.getResultList();
     }

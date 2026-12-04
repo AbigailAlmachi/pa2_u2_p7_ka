@@ -29,27 +29,41 @@ public class MateriaRepositoryImpl implements MateriaRepository {
     }
 
     @Override
-    public Optional<Materia> readByNumber(String id) {
-        Materia materia = this.entityManager.find(Materia.class, id);
+    public Optional<Materia> readByNumber(String numero) {
+        TypedQuery<Materia> query = this.entityManager.createQuery(
+            "SELECT m FROM Materia m WHERE m.id = :numeroVariable",
+            Materia.class
+        );
+
+        query.setParameter("numeroVariable", numero);
+
+        Materia materia = null;
+
+        if (!query.getResultList().isEmpty()) {
+            materia = query.getResultList().get(0);
+        }
+
         return Optional.ofNullable(materia);
     }
 
     @Override
     public List<Materia> readAll() {
         TypedQuery<Materia> query = this.entityManager.createQuery(
-                "SELECT p FROM Materia p",
-                Materia.class);
+            "SELECT m FROM Materia m",
+            Materia.class
+        );
 
         return query.getResultList();
     }
 
     @Override
-    public Optional<Materia> readByNumberNative(String id) {
+    public Optional<Materia> readByNumberNative(String numero) {
         Query query = this.entityManager.createNativeQuery(
-                "SELECT * FROM materias WHERE matt_id = :id",
-                Materia.class);
+            "SELECT * FROM materias m WHERE m.matt_id = :numero",
+            Materia.class
+        );
 
-        query.setParameter("id", id);
+        query.setParameter("numero", numero);
 
         List<Materia> resultados = query.getResultList();
 
@@ -63,8 +77,9 @@ public class MateriaRepositoryImpl implements MateriaRepository {
     @Override
     public List<Materia> readAllNative() {
         Query query = this.entityManager.createNativeQuery(
-                "SELECT * FROM materias",
-                Materia.class);
+            "SELECT * FROM materias",
+            Materia.class
+        );
 
         return query.getResultList();
     }

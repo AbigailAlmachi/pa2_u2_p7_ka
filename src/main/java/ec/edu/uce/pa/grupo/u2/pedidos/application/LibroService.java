@@ -1,3 +1,4 @@
+
 package ec.edu.uce.pa.grupo.u2.pedidos.application;
 
 import java.util.List;
@@ -9,11 +10,11 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 
-@ApplicationScoped 
-@Transactional 
+@ApplicationScoped
+@Transactional
 public class LibroService {
 
-    @Inject 
+    @Inject
     private LibroRepository libroRepository;
 
     public void guardar(Libro libro) {

@@ -1,3 +1,4 @@
+
 package ec.edu.uce.pa.grupo.u2.pedidos.application;
 
 import java.util.List;
@@ -9,11 +10,11 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 
-@ApplicationScoped 
-@Transactional 
+@ApplicationScoped
+@Transactional
 public class AutorService {
 
-    @Inject 
+    @Inject
     private AutorRepository autorRepository;
 
     public void guardar(Autor autor) {
@@ -25,7 +26,7 @@ public class AutorService {
     }
 
     public Optional<Autor> buscarPorNumero(String numero) {
-        return this.autorRepository.readyByNumber(numero);
+        return this.autorRepository.readByNumber(numero);
     }
 
     public List<Autor> buscarTodos() {
@@ -38,6 +39,10 @@ public class AutorService {
 
     public List<Autor> buscarTodosNativo() {
         return this.autorRepository.readAllNative();
+    }
+
+    public Optional<Autor> buscarPorNombreNamed(String nombre) {
+        return this.autorRepository.readByNameNamed(nombre);
     }
 
     public void actualizar(Autor autor) {

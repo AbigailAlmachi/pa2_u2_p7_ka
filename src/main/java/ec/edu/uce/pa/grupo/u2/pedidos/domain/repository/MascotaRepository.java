@@ -1,3 +1,4 @@
+
 package ec.edu.uce.pa.grupo.u2.pedidos.domain.repository;
 
 import java.util.List;
@@ -7,19 +8,21 @@ import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Mascota;
 
 public interface MascotaRepository {
 
-    public void create(Mascota mascota);
+    void create(Mascota mascota);
 
-    public Optional<Mascota> read(String id);
+    Optional<Mascota> read(String id);
 
-    public Optional<Mascota> readByNumber(String numero);
+    Optional<Mascota> readByNumber(String numero);
 
-    public List<Mascota> readAll();
+    List<Mascota> readAll();
 
-    public Optional<Mascota> readByNumberNative(String numero);
+    Optional<Mascota> readByNumberNative(String numero);
 
-    public List<Mascota> readAllNative();
+    List<Mascota> readAllNative();
 
-    public void update(Mascota mascota);
+    Optional<Mascota> readByNombreNamed(String nombre);
 
-    public void delete(String id);
+    void update(Mascota mascota);
+
+    void delete(String id);
 }

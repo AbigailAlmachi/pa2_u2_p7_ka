@@ -1,20 +1,22 @@
+
 package ec.edu.uce.pa.grupo.u2.pedidos.domain.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 
-@Entity // clase administrada por jakarta persistence
+@Entity
 @Table(name = "materias")
+@NamedQueries({
+        @NamedQuery(name = "Materia.buscarPorNumero", query = "SELECT m FROM Materia m WHERE m.id = :numero"),
+        @NamedQuery(name = "Materia.buscarPorNombre", query = "SELECT m FROM Materia m WHERE m.nombre = :nombre")
+})
 public class Materia {
 
     @Id
-    @SequenceGenerator(name = "materia_seq", sequenceName = "materia_seq_db", allocationSize = 1)
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "materia_seq")
     @Column(name = "matt_id")
     private String id;
 
@@ -34,36 +36,36 @@ public class Materia {
         return id;
     }
 
-    public String getNombre() {
-        return nombre;
-    }
-
-    public String getCodigo() {
-        return codigo;
-    }
-
-    public String getCredito() {
-        return credito;
-    }
-
-    public String getCarrera() {
-        return carrera;
-    }
-
     public void setId(String id) {
         this.id = id;
+    }
+
+    public String getNombre() {
+        return nombre;
     }
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
 
+    public String getCodigo() {
+        return codigo;
+    }
+
     public void setCodigo(String codigo) {
         this.codigo = codigo;
     }
 
+    public String getCredito() {
+        return credito;
+    }
+
     public void setCredito(String credito) {
         this.credito = credito;
+    }
+
+    public String getCarrera() {
+        return carrera;
     }
 
     public void setCarrera(String carrera) {
@@ -72,11 +74,10 @@ public class Materia {
 
     @Override
     public String toString() {
-        return "Materia [id=" + id + ", nombre=" + nombre + ", codigo=" + codigo + ", credito=" + credito + ", carrera="
-                + carrera + ", getId()=" + getId() + ", getNombre()=" + getNombre() + ", getCodigo()=" + getCodigo()
-                + ", getCredito()=" + getCredito() + ", getCarrera()=" + getCarrera() + ", getClass()=" + getClass()
-                + ", hashCode()=" + hashCode() + ", toString()=" + super.toString() + "]";
+        return "Materia [id=" + id
+                + ", nombre=" + nombre
+                + ", codigo=" + codigo
+                + ", credito=" + credito
+                + ", carrera=" + carrera + "]";
     }
-
-    
 }

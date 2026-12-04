@@ -11,7 +11,9 @@ public interface AutorRepository {
 
     public Optional<Autor> read(String id);
 
-    public Optional<Autor> readyByNumber(String numero);
+    public Optional<Autor> readByNumber(String numero);
+
+    public Optional<Autor> readByNameNamed(String nombre);
 
     public List<Autor> readAll();
 
